@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
 import NotFound from "./pages/NotFound";
+import PortfolioApprentissage from "./pages/PortfolioApprentissage";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="/portfolio-apprentissage" element={<PortfolioApprentissage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

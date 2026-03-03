@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   { href: "/", label: "Accueil" },
   { href: "/projects", label: "Projets" },
+  { href: "/portfolio-apprentissage", label: "Portfolio d'apprentissage" },
 ];
 
 const Navigation = () => {
@@ -18,8 +19,8 @@ const Navigation = () => {
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link 
-            to="/" 
+          <Link
+            to="/"
             className="font-mono text-lg font-bold text-foreground hover:text-primary transition-colors"
           >
             <span className="text-primary">&lt;</span>
