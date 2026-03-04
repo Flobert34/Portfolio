@@ -71,8 +71,8 @@ export const projects: Project[] = [
       gallery: ["/creationQuestion.png", "/detailQuestion.png", "/resultatQuestion.png"],
   },
   {
-    id: "code-game-jam",
-    title: "Code Game Jam",
+    id: "code-game-jam-2025",
+    title: "Code Game Jam 2025",
     shortDescription: "Création d'un jeu vidéo en 24h lors d'une compétition de développement.",
     fullDescription: "Ce projet a été réalisé lors d’une Code Game Jam, un événement de développement intensif durant lequel " +
         "une équipe doit concevoir un jeu vidéo complet en un temps très limité." +
@@ -158,22 +158,41 @@ export const projects: Project[] = [
       video?: string;*/
   },
 
-  /*{
-    id: "projet-perso",
-    title: "Projet Personnel",
-    shortDescription: "Application développée en autonomie pour explorer de nouvelles technologies.",
-    fullDescription: "Développement d'une application personnelle pour approfondir mes connaissances dans les technologies modernes du web. Ce projet m'a permis d'explorer React, TypeScript et les bonnes pratiques de développement front-end.",
-    context: "En dehors des cours, j'ai voulu approfondir mes compétences en développant une application personnelle. Ce projet m'a permis d'explorer des technologies que je n'avais pas encore utilisées en cours.",
+  {
+    id: "code-game-jam-2026",
+    title: "Code Game Jam 2026",
+    shortDescription: "Clicker web développé en 24h lors de la Code Game Jam 2026 autour du thème « Fête des clics ».",
+    fullDescription: "Participation à la Code Game Jam 2026, compétition de création de jeux web en 24 heures autour d’un thème imposé. Pour cette édition, le thème était « Fête des clics », ce qui nous a inspiré un jeu de type clicker totalement jouable depuis un navigateur.Le développement s’est concentré sur l’implémentation des mécaniques de clics, la gestion des scores et l’animation interactive des éléments du jeu. L’objectif était d’offrir une expérience fluide et engageante malgré la forte contrainte de temps.",
+    context: "Événement Code Game Jam 2026, en équipe de 4 personnes, avec une durée limitée à 24 heures. Le thème « Fête des clics » a été dévoilé au début de l’événement et notre équipe a décidé de créer un clicker web en HTML/CSS/JavaScript. L’accent a été mis sur la rapidité d’implémentation, la cohérence des mécaniques de jeu et la fluidité de l’expérience utilisateur.",
     learnings: [
-      "Apprentissage autodidacte de React et TypeScript",
-      "Architecture moderne et composants réutilisables",
-      "Styling avec Tailwind CSS",
-      "Gestion d'état et hooks React",
-      "Déploiement sur des plateformes cloud"
+        "Travail sous forte contrainte temporelle",
+        "Développement rapide de prototypes",
+        "Gestion d’événements et interactions utilisateur en JavaScript",
+        "Collaboration efficace en équipe",
+        "Compréhension des boucles de jeu et des mécaniques dynamiques"
     ],
-    tags: ["React", "TypeScript", "Tailwind CSS", "Vite"],
-    date: "2024",
-    duration: "En cours",
-    team: "Solo"
-  }*/
+      tags: ["HTML/CSS", "Javascript", "Game", "Clicker", "Teamwork"],
+      date: "2026",
+      duration: "24 heures",
+      team: "4 personnes",
+      links: {
+          live: "https://webinfo.iutmontp.univ-montp2.fr/~guibalf/cliquer/",
+          github: "https://github.com/guibalf/cliquer",
+      },
+      methods: [
+          "Répartition rapide des tâches dès le lancement de la jam",
+          "Découpage des mécaniques de jeu prioritaires",
+          "Tests fréquents pour valider l’interactivité",
+          "Itérations rapides pour ajuster la jouabilité",
+          "Communication continue entre les membres de l’équipe"
+      ],
+      contributions: [
+          "Développement de la logique principale du clicker (gestion des clics et du score)",
+          "Création des interactions utilisateur (animations, réactions aux clics)",
+          "Optimisation du code pour garantir une expérience fluide",
+          "Tests fonctionnels et corrections de bugs durant l’événement"
+      ],
+      image: "/cliker.png",
+      gallery: ["/cliker2.png"],
+  }
 ];
