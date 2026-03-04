@@ -1,22 +1,25 @@
+import { useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import {
-    ArrowLeft,
-    Calendar,
-    Clock,
-    Users,
-    Github,
-    ExternalLink,
-    CheckCircle,
-    UserCheck,
-    FolderGit2, Workflow
+  ArrowLeft,
+  Calendar,
+  Clock,
+  Users,
+  Github,
+  ExternalLink,
+  CheckCircle,
+  UserCheck,
+  FolderGit2, Workflow
 } from "lucide-react";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/data/projects";
+import ImageLightbox from "@/components/ImageLightbox";
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
   const project = projects.find((p) => p.id === id);
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
 
   if (!project) {
     return <Navigate to="/projects" replace />;
@@ -40,7 +43,7 @@ const ProjectDetail = () => {
           <header className="max-w-4xl mx-auto mb-12 animate-slide-up">
             <div className="flex flex-wrap gap-2 mb-4">
               {project.tags.map((tag) => (
-                <span 
+                <span
                   key={tag}
                   className="px-3 py-1 text-xs font-mono bg-primary/10 text-primary rounded-full"
                 >
@@ -80,10 +83,11 @@ const ProjectDetail = () => {
           <div className="max-w-4xl mx-auto mb-12 animate-slide-up" style={{ animationDelay: "100ms" }}>
             <div className="aspect-video glass rounded-xl overflow-hidden">
               {project.image ? (
-                <img 
-                  src={project.image} 
+                <img
+                  src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover cursor-zoom-in"
+                  onClick={() => setLightboxImage({ src: project.image!, alt: project.title })}
                 />
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
@@ -119,77 +123,78 @@ const ProjectDetail = () => {
                 </p>
               </section>
 
-                {/* Méthodes de travail */}
-                <section>
-                    <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                        <span className="text-primary font-mono">03.</span>
-                        Méthodes de travail
-                    </h2>
-                    <ul className="space-y-3">
-                        {project.methods.map((method, index) => (
-                            <li key={index} className="flex items-start gap-3">
-                                <Workflow className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                                <span className="text-muted-foreground">{method}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+              {/* Méthodes de travail */}
+              <section>
+                <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                  <span className="text-primary font-mono">03.</span>
+                  Méthodes de travail
+                </h2>
+                <ul className="space-y-3">
+                  {project.methods.map((method, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <Workflow className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span className="text-muted-foreground">{method}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
 
-                {/* Learnings */}
-                <section>
-                    <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                        <span className="text-primary font-mono">04.</span>
-                        Apprentissages
-                    </h2>
-                    <ul className="space-y-3">
-                        {project.learnings.map((learning, index) => (
-                            <li key={index} className="flex items-start gap-3">
-                                <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                                <span className="text-muted-foreground">{learning}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+              {/* Learnings */}
+              <section>
+                <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                  <span className="text-primary font-mono">04.</span>
+                  Apprentissages
+                </h2>
+                <ul className="space-y-3">
+                  {project.learnings.map((learning, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span className="text-muted-foreground">{learning}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
 
-                {/* Contribution personnelle */}
-                <section>
-                    <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                        <span className="text-primary font-mono">05.</span>
-                        Contribution personnelle
-                    </h2>
-                    <ul className="space-y-3">
-                        {project.contributions.map((contribution, index) => (
-                            <li key={index} className="flex items-start gap-3">
-                                <UserCheck className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                                <span className="text-muted-foreground">{contribution}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+              {/* Contribution personnelle */}
+              <section>
+                <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                  <span className="text-primary font-mono">05.</span>
+                  Contribution personnelle
+                </h2>
+                <ul className="space-y-3">
+                  {project.contributions.map((contribution, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <UserCheck className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span className="text-muted-foreground">{contribution}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
 
-                {/* Preuves visuelles */}
-                <section>
-                    <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                        <FolderGit2 className="h-5 w-5 text-primary" />
-                        Preuves & médias
-                    </h2>
+              {/* Preuves visuelles */}
+              <section>
+                <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                  <FolderGit2 className="h-5 w-5 text-primary" />
+                  Preuves & médias
+                </h2>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
-                        {project.gallery.map((media, index) => (
-                            <div key={index} className="w-full h-full md:h-full overflow-hidden rounded-lg border border-border bg-secondary">
-                                <img src={media} alt={`${project.title} - média ${index + 1}`} className="w-full h-full object-cover"/>
-                            </div>
-                        ))}
-                        {project.video && (
-                            <div className="aspect-video overflow-hidden rounded-lg border border-border bg-secondary">
-                                <video controls className="w-full h-full object-cover">
-                                    <source src={project.video} type="video/mp4" />
-                                    Votre navigateur ne supporte pas la vidéo.
-                                </video>
-                            </div>
-                        )}
+                <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
+                  {project.gallery.map((media, index) => (
+                    <div key={index} className="w-full h-full md:h-full overflow-hidden rounded-lg border border-border bg-secondary cursor-zoom-in"
+                      onClick={() => setLightboxImage({ src: media, alt: `${project.title} - média ${index + 1}` })}>
+                      <img src={media} alt={`${project.title} - média ${index + 1}`} className="w-full h-full object-cover pointer-events-none" />
                     </div>
-                </section>
+                  ))}
+                  {project.video && (
+                    <div className="aspect-video overflow-hidden rounded-lg border border-border bg-secondary">
+                      <video controls className="w-full h-full object-cover">
+                        <source src={project.video} type="video/mp4" />
+                        Votre navigateur ne supporte pas la vidéo.
+                      </video>
+                    </div>
+                  )}
+                </div>
+              </section>
             </div>
 
             {/* Sidebar */}
@@ -199,7 +204,7 @@ const ProjectDetail = () => {
                 <h3 className="font-semibold text-foreground mb-4">Technologies</h3>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <span 
+                    <span
                       key={tag}
                       className="px-3 py-1 text-xs font-mono bg-secondary text-secondary-foreground rounded-full"
                     >
@@ -269,6 +274,13 @@ const ProjectDetail = () => {
           </nav>
         </div>
       </article>
+      {lightboxImage && (
+        <ImageLightbox
+          src={lightboxImage.src}
+          alt={lightboxImage.alt}
+          onClose={() => setLightboxImage(null)}
+        />
+      )}
     </Layout>
   );
 };
