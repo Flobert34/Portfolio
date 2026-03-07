@@ -52,7 +52,7 @@ export const projects: Project[] = [
     date: "2025-2026",
     duration: "4 mois",
     team: "4 personnes",
-      image: "/sae-vote.png",
+      image: "/sae-s3-vote/sae-vote.png",
       contributions: ["Participation à la conception globale de l’architecture de l’application",
           "Conception et développement de la logique de vote (algorithmes)",
           "Création des formulaires de création et de modification des votes (front-end et back-end)",
@@ -68,7 +68,7 @@ export const projects: Project[] = [
       links: {
         github: "https://gitlabinfo.iutmontp.univ-montp2.fr/sae3a/projets/aubertf-prudhommet-guibalf-brossarde/sae3a-base",
       },
-      gallery: ["/creationQuestion.png", "/detailQuestion.png", "/resultatQuestion.png"],
+      gallery: ["/sae-s3-vote/creationQuestion.png", "/sae-s3-vote/detailQuestion.png", "/sae-s3-vote/resultatQuestion.png"],
   },
   {
     id: "code-game-jam-2025",
@@ -109,9 +109,9 @@ export const projects: Project[] = [
           "Optimisation et correction du code pour assurer un gameplay fluide",
           "Support technique à l’équipe pour l’intégration des éléments graphiques et sonores"
       ],
-      image: "/jeu-CGJ.png",
-      gallery: ["/meloKnight.png"],
-      video: "/CGJ.mp4",
+      image: "/cgj25/jeu-CGJ.png",
+      gallery: ["/cgj25/meloKnight.png"],
+      video: "/cgj25/CGJ.mp4",
   },
   {
     id: "nuit-info-2025",
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     date: "2025",
     duration: "16 heures",
     team: "5 personnes",
-      image: "/ndi.png",
+      image: "/ndi25/ndi.png",
       links: {
           github: "https://github.com/guibalf/NuitInfo",
           live: "https://webinfo.iutmontp.univ-montp2.fr/~guibalf/nuitinfo/",
@@ -153,7 +153,7 @@ export const projects: Project[] = [
           "Développement sous forte contrainte de temps",
           "Utilisation de Git pour le travail collaboratif",
           "Communication permanente"],
-      gallery: ["/memo-NDI.png", "/laserGame-NDI.png", "/rpg-NDI.png", "/snake-NDI.png"],
+      gallery: ["/ndi25/memo-NDI.png", "/ndi25/laserGame-NDI.png", "/ndi25/rpg-NDI.png", "/ndi25/snake-NDI.png"],
       /*features?: string[];
       video?: string;*/
   },
@@ -197,8 +197,8 @@ export const projects: Project[] = [
           "Optimisation du code pour garantir une expérience fluide",
           "Tests fonctionnels et corrections de bugs durant l’événement"
       ],
-      image: "/cliker.png",
-      gallery: ["/cliker2.png"],
+      image: "/cgj26/cliker.png",
+      gallery: ["/cgj26/cliker2.png"],
   },
     {
         id: "sae-web-s4",
@@ -226,7 +226,7 @@ export const projects: Project[] = [
         date: "2026",
         duration: "2 mois",
         team: "4 personnes",
-        image: "/accueil-noodle.png",
+        image: "/sae-s4-noodle/accueil-noodle.png",
         contributions: [
             "Analyse et diagnostic des problèmes de la base de données",
             "Refonte des requêtes SQL et optimisation des tables",
@@ -244,6 +244,6 @@ export const projects: Project[] = [
         links: {
             github: "https://gitlabinfo.iutmontp.univ-montp2.fr/s4.a.01/projets/aubert-prudhommet-guibalf-brossarde/noodle-code-de-base",
         },
-        gallery: ["/sondage-noodle.png", "/creation-sondage-noodle.png"],
+        gallery: ["/sae-s4-noodle/sondage-noodle.png", "/sae-s4-noodle/creation-sondage-noodle.png"],
     },
 ];
