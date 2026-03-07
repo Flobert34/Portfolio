@@ -23,7 +23,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "sae-web",
+    id: "sae-web-s3",
     title: "Projet Développement Web",
     shortDescription: "Application web permettant la mise en place d’un système de vote en ligne sécurisé, développée en équipe dans le cadre du BUT Informatique.",
     fullDescription: "Ce projet consistait à concevoir et développer une application web complète intégrant un système de vote en ligne." +
@@ -114,8 +114,8 @@ export const projects: Project[] = [
       video: "/CGJ.mp4",
   },
   {
-    id: "nuit-info",
-    title: "Nuit de l'Info",
+    id: "nuit-info-2025",
+    title: "Nuit de l'Info  2025",
       shortDescription: "Application web développée en une nuit lors de la Nuit de l’Info, visant à sensibiliser au numérique libre, " +
           "responsable et durable à travers une approche pédagogique et interactive.",
       fullDescription: "Ce projet a été réalisé dans le cadre de la Nuit de l’Info, un hackathon national réunissant des étudiants en informatique autour d’un sujet imposé. " +
@@ -162,8 +162,13 @@ export const projects: Project[] = [
     id: "code-game-jam-2026",
     title: "Code Game Jam 2026",
     shortDescription: "Clicker web développé en 24h lors de la Code Game Jam 2026 autour du thème « Fête des clics ».",
-    fullDescription: "Participation à la Code Game Jam 2026, compétition de création de jeux web en 24 heures autour d’un thème imposé. Pour cette édition, le thème était « Fête des clics », ce qui nous a inspiré un jeu de type clicker totalement jouable depuis un navigateur.Le développement s’est concentré sur l’implémentation des mécaniques de clics, la gestion des scores et l’animation interactive des éléments du jeu. L’objectif était d’offrir une expérience fluide et engageante malgré la forte contrainte de temps.",
-    context: "Événement Code Game Jam 2026, en équipe de 4 personnes, avec une durée limitée à 24 heures. Le thème « Fête des clics » a été dévoilé au début de l’événement et notre équipe a décidé de créer un clicker web en HTML/CSS/JavaScript. L’accent a été mis sur la rapidité d’implémentation, la cohérence des mécaniques de jeu et la fluidité de l’expérience utilisateur.",
+    fullDescription: "Participation à la Code Game Jam 2026, compétition de création de jeux web en 24 heures autour d’un thème imposé. " +
+        "Pour cette édition, le thème était « Fête des clics », ce qui nous a inspiré un jeu de type clicker totalement jouable depuis un navigateur. " +
+        "Le développement s’est concentré sur l’implémentation des mécaniques de clics, la gestion des scores et l’animation interactive des éléments du jeu. " +
+        "L’objectif était d’offrir une expérience fluide et engageante malgré la forte contrainte de temps.",
+    context: "Événement Code Game Jam 2026, en équipe de 4 personnes, avec une durée limitée à 24 heures. " +
+        "Le thème « Fête des clics » a été dévoilé au début de l’événement et notre équipe a décidé de créer un clicker web en HTML/CSS/JavaScript. " +
+        "L’accent a été mis sur la rapidité d’implémentation, la cohérence des mécaniques de jeu et la fluidité de l’expérience utilisateur.",
     learnings: [
         "Travail sous forte contrainte temporelle",
         "Développement rapide de prototypes",
@@ -194,5 +199,51 @@ export const projects: Project[] = [
       ],
       image: "/cliker.png",
       gallery: ["/cliker2.png"],
-  }
+  },
+    {
+        id: "sae-web-s4",
+        title: "Projet Développement Web",
+        shortDescription: "Refactoring et sécurisation d’un site web existant dans le cadre d’une SAE académique, " +
+            "avec correction des erreurs de base de données, amélioration de la qualité du code et renforcement des aspects de sécurité.",
+        fullDescription: "Ce projet consistait à analyser et refondre un site web existant comportant de nombreuses erreurs techniques, " +
+            "des problèmes de logique de base de données, ainsi que des failles potentielles en matière de sécurité. " +
+            "L’objectif était d’améliorer la qualité globale du code, de corriger les erreurs de fonctionnement " +
+            "et de mettre en œuvre des bonnes pratiques vues en cours pour rendre le site plus robuste, maintenable et sécurisé." +
+        "Les principaux axes de travail comprenaient la correction des requêtes SQL, la restructuration des schémas de base de données, " +
+            "la refactorisation du code serveur, et l’ajout de mécanismes de sécurité (validation, sanitation, gestion des sessions, etc.).",
+        context: "Projet SAE réalisé seul ou en binôme (choisis selon ton cas) dans le cadre du BUT Informatique. " +
+            "Le professeur a fourni un site existant avec des erreurs de base de données, une architecture de code fragile, et des risques de sécurité évidents. " +
+            "La mission consistait à analyser le site, à identifier les défauts, puis à appliquer les corrections " +
+            "et améliorations nécessaires en utilisant les connaissances acquises en base de données, en développement web et en sécurité.",
+        learnings: [
+            "Analyse critique d’un code existant",
+            "Amélioration de la qualité logicielle",
+            "Bonne pratique SQL et normalisation des données",
+            "Sécurité web (validation, sanitation, gestion des entrées)",
+            "Capacité à corriger et optimiser un projet existant"
+        ],
+        tags: ["PHP", "SQL", "Refactor", "Security", "CodeQuality", "Git"],
+        date: "2026",
+        duration: "2 mois",
+        team: "4 personnes",
+        image: "/accueil-noodle.png",
+        contributions: [
+            "Analyse et diagnostic des problèmes de la base de données",
+            "Refonte des requêtes SQL et optimisation des tables",
+            "Refactorisation du code serveur pour améliorer la qualité",
+            "Ajout de protections contre les injections et failles XSS/CSRF",
+            "Création de tests pour s’assurer de la stabilité des corrections"
+        ],
+        methods: [
+            "Audit du code existant et repérage des erreurs",
+            "Analyse du modèle de base de données",
+            "Refactorisation progressive du code pour améliorer la lisibilité",
+            "Application de bonnes pratiques de sécurité (validation et sanitation)",
+            "Tests approfondis pour valider les corrections appliquées"
+        ],
+        links: {
+            github: "https://gitlabinfo.iutmontp.univ-montp2.fr/s4.a.01/projets/aubert-prudhommet-guibalf-brossarde/noodle-code-de-base",
+        },
+        gallery: ["/sondage-noodle.png", "/creation-sondage-noodle.png"],
+    },
 ];

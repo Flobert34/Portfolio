@@ -284,7 +284,7 @@ const Index = () => {
       <section className="py-24 bg-card/30">
         <div className="container mx-auto px-6">
           <SectionTitle
-            title="Projets récents"
+            title="Mes projets"
             subtitle="Découvrez quelques-unes de mes réalisations en informatique"
           />
 
