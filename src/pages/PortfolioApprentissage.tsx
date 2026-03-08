@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Server, Database, Briefcase, ChevronDown, ChevronUp, CheckCircle2, Circle, BookOpen } from "lucide-react";
+import { Server, Database, Briefcase, ChevronDown, ChevronUp, CheckCircle2, Circle, BookOpen, ExternalLink } from "lucide-react";
 import Layout from "@/components/Layout";
 import SectionTitle from "@/components/SectionTitle";
 import { cn } from "@/lib/utils";
 
-type AC = { id: string; label: string; mastered?: boolean };
+type ProjectLink = { label: string; href: string };
+type AC = { id: string; label: string; mastered?: boolean; justification?: string; projects?: ProjectLink[] };
 type Situation = { label: string };
 type Level = { id: string; title: string; semester: string; acs: AC[] };
 type Competence = {
@@ -24,10 +25,10 @@ type Competence = {
 const competences: Competence[] = [
   {
     id: 3,
-    color: "text-sky-400",
-    bgColor: "bg-sky-400/10",
-    borderColor: "border-sky-400/30",
-    glowColor: "shadow-sky-400/20",
+    color: "text-amber-400",
+    bgColor: "bg-amber-400/10",
+    borderColor: "border-amber-400/30",
+    glowColor: "shadow-amber-400/20",
     icon: <Server className="h-6 w-6" />,
     title: "Administrer des systèmes informatiques communicants complexes",
     description:
@@ -47,33 +48,63 @@ const competences: Competence[] = [
       {
         id: "c3-n1",
         title: "Installer et configurer un poste de travail",
-        semester: "Niveaux 1 — Semestres 1 & 2",
+        semester: "Niveau 1",
         acs: [
-          { id: "AC3-1.1", label: "Identifier les différents composants (matériels et logiciels) d'un système numérique", mastered: true },
-          { id: "AC3-1.2", label: "Utiliser les fonctionnalités de base d'un système multitâches / multiutilisateurs", mastered: true },
-          { id: "AC3-1.3", label: "Installer et configurer un système d'exploitation et des outils de développement", mastered: true },
-          { id: "AC3-1.4", label: "Configurer un poste de travail dans un réseau d'entreprise", mastered: true },
+          {
+            id: "AC3-1.1",
+            label: "Identifier les différents composants (matériels et logiciels) d'un système numérique",
+            mastered: true,
+            justification: "Au fil de mes cours et TP en première année de BUT informatique, j'ai appris à identifier les composants matériels (processeur, mémoire, carte réseau) et les logiciels systèmes (noyau, shell, gestionnaires de paquets). L'utilisation régulière de Linux en cours et en TP m'a permis de manipuler ces éléments concrètement.",
+          },
+          {
+            id: "AC3-1.2",
+            label: "Utiliser les fonctionnalités de base d'un système multitâches / multiutilisateurs",
+            mastered: true,
+            justification: "J'ai utilisé des systèmes Unix-like en ligne de commande tout au long de ma formation, en gérant les droits d'accès (chmod, chown) et les processus (ps, kill). Ces compétences ont été mises en pratique dans plusieurs projets nécessitant un environnement Linux.",
+          },
+          {
+            id: "AC3-1.3",
+            label: "Installer et configurer un système d'exploitation et des outils de développement",
+            mastered: true,
+            justification: "J'ai installé moi-même des distributions Linux (Ubuntu) sur machines virtuelles via VirtualBox durant ma formation. J'ai également configuré des environnements de développement complets avec des outils comme Git, PHPStorm, IntelliJ IDEA et Docker.",
+          },
+          {
+            id: "AC3-1.4",
+            label: "Configurer un poste de travail dans un réseau d'entreprise",
+            mastered: true,
+            justification: "Cette compétence a été abordée en cours et en TP lors de travaux pratiques sur la configuration réseau (adresses IP, DNS, passerelles). J'ai appliqué ces notions directement sur les postes de travail de l'IUT.",
+          },
         ],
       },
       {
         id: "c3-n2",
         title: "Déployer des services dans une architecture réseau",
-        semester: "Niveaux 1 — Semestres 1 & 2",
+        semester: "Niveau 2",
         acs: [
-          { id: "AC3-2.1", label: "Concevoir et développer des applications communicantes", mastered: true },
-          { id: "AC3-2.2", label: "Utiliser des serveurs et des services réseaux virtualisés", mastered: true },
-          { id: "AC3-2.3", label: "Sécuriser les services et données d'un système", mastered: false },
-        ],
-      },
-      {
-        id: "c3-n3",
-        title: "Faire évoluer et maintenir un système informatique communicant en conditions opérationnelles",
-        semester: "Niveau 2 — Semestres 3 & 4 (parcours B)",
-        acs: [
-          { id: "AC3-3.1", label: "Créer des processus de traitement automatisé (solution de gestion de configuration et de parc, intégration et déploiement continu…)", mastered: false },
-          { id: "AC3-3.2", label: "Configurer un serveur et des services réseaux de manière avancée (virtualisation…)", mastered: false },
-          { id: "AC3-3.3", label: "Appliquer une politique de sécurité au niveau de l'infrastructure", mastered: false },
-          { id: "AC3-3.4", label: "Déployer et maintenir un réseau d'organisation en fonction de ses besoins", mastered: false },
+          {
+            id: "AC3-2.1",
+            label: "Concevoir et développer des applications communicantes",
+            mastered: true,
+            justification: "J'ai développé des applications web avec communication front-end / back-end (requêtes HTTP, échanges avec une base de données). Mes projets web de S3 et S4 exploitent tous ces architectures communicantes (PHP + MySQL).",
+            projects: [
+              { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
+              { label: "Projet Développement Web S4", href: "/projects/sae-web-s4" },
+            ],
+          },
+          {
+            id: "AC3-2.2",
+            label: "Utiliser des serveurs et des services réseaux virtualisés",
+            mastered: true,
+            justification: "J'ai utilisé Docker tout au long de ma formation pour créer des environnements de développement isolés (serveur Apache, MySQL, PhpMyAdmin). J'ai mis en place des fichiers Docker Compose dans mes projets web pour orchestrer ces services.",
+            projects: [
+              { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
+            ],
+          },
+          {
+            id: "AC3-2.3",
+            label: "Sécuriser les services et données d'un système",
+            mastered: false,
+          },
         ],
       },
     ],
@@ -104,33 +135,73 @@ const competences: Competence[] = [
       {
         id: "c4-n1",
         title: "Concevoir et mettre en place une base de données à partir d'un cahier des charges client",
-        semester: "Niveaux 1 — Semestres 1 & 2",
+        semester: "Niveau 1",
         acs: [
-          { id: "AC4-1.1", label: "Mettre à jour et interroger une base de données relationnelle (en requêtes directes ou à travers une application)", mastered: true },
-          { id: "AC4-1.2", label: "Visualiser des données", mastered: true },
-          { id: "AC4-1.3", label: "Concevoir une base de données relationnelle à partir d'un cahier des charges", mastered: true },
+          {
+            id: "AC4-1.1",
+            label: "Mettre à jour et interroger une base de données relationnelle (en requêtes directes ou à travers une application)",
+            mastered: true,
+            justification: "J'ai écrit et optimisé de nombreuses requêtes SQL (SELECT, INSERT, UPDATE, DELETE, jointures) dans mes projets. Le projet Noodle (S4) m'a notamment amené à analyser et corriger des requêtes SQL défaillantes dans une base de données existante.",
+            projects: [
+              { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
+              { label: "Projet Développement Web S4", href: "/projects/sae-web-s4" },
+            ],
+          },
+          {
+            id: "AC4-1.2",
+            label: "Visualiser des données",
+            mastered: true,
+            justification: "J'ai conçu des interfaces permettant de visualiser les résultats de votes et sondages sous forme de graphiques et tableaux dynamiques dans mes projets web.",
+            projects: [
+              { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
+            ],
+          },
+          {
+            id: "AC4-1.3",
+            label: "Concevoir une base de données relationnelle à partir d'un cahier des charges",
+            mastered: true,
+            justification: "J'ai modélisé le schéma de base de données de mes projets web à partir d'un cahier des charges : analyse des besoins, création des entités, définition des relations et des clés. Le projet S4 m'a aussi permis de restructurer un schéma existant présentant des défauts.",
+            projects: [
+              { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
+              { label: "Projet Développement Web S4", href: "/projects/sae-web-s4" },
+            ],
+          },
         ],
       },
       {
         id: "c4-n2",
         title: "Optimiser une base de données, interagir avec une application et mettre en œuvre la sécurité",
-        semester: "Niveaux 1 — Semestres 1 & 2",
+        semester: "Niveau 2",
         acs: [
-          { id: "AC4-2.1", label: "Optimiser les modèles de données de l'entreprise", mastered: true },
-          { id: "AC4-2.2", label: "Assurer la confidentialité des données (intégrité et sécurité)", mastered: false },
-          { id: "AC4-2.3", label: "Organiser la restitution de données à travers la programmation et la visualisation", mastered: true },
-          { id: "AC4-2.4", label: "Manipuler des données hétérogènes", mastered: false },
-        ],
-      },
-      {
-        id: "c4-n3",
-        title: "Administrer une base de données, concevoir et réaliser des systèmes d'informations décisionnels",
-        semester: "Niveau 2 — Semestres 3 & 4 (parcours C)",
-        acs: [
-          { id: "AC4-3.1", label: "Capturer et stocker des ensembles volumineux et complexes de données hétérogènes", mastered: false },
-          { id: "AC4-3.2", label: "Préparer et extraire les données pour l'exploitation", mastered: false },
-          { id: "AC4-3.3", label: "Appliquer des méthodes d'exploration et d'exploitation des données (apprentissage, informatique décisionnelle ou fouille de données)", mastered: false },
-          { id: "AC4-3.4", label: "Mettre en production et optimiser le système de gestion de données de l'entreprise", mastered: false },
+          {
+            id: "AC4-2.1",
+            label: "Optimiser les modèles de données de l'entreprise",
+            mastered: true,
+            justification: "Le projet Noodle (S4) m'a directement confronté à l'optimisation d'un modèle de données existant : restructuration des tables, normalisation, correction des dépendances fonctionnelles et amélioration des requêtes pour la performance.",
+            projects: [
+              { label: "Projet Développement Web S4", href: "/projects/sae-web-s4" },
+            ],
+          },
+          {
+            id: "AC4-2.2",
+            label: "Assurer la confidentialité des données (intégrité et sécurité)",
+            mastered: false,
+          },
+          {
+            id: "AC4-2.3",
+            label: "Organiser la restitution de données à travers la programmation et la visualisation",
+            mastered: true,
+            justification: "J'ai mis en place des vues dynamiques pour restituer des données de vote et de sondage aux utilisateurs, avec des pages de résultats structurées. La Nuit de l'Info m'a également invité à présenter de l'information de manière pédagogique et visuelle.",
+            projects: [
+              { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
+              { label: "Nuit de l'Info 2025", href: "/projects/nuit-info-2025" },
+            ],
+          },
+          {
+            id: "AC4-2.4",
+            label: "Manipuler des données hétérogènes",
+            mastered: false,
+          },
         ],
       },
     ],
@@ -161,32 +232,77 @@ const competences: Competence[] = [
       {
         id: "c5-n1",
         title: "Identifier les besoins métiers des clients et des utilisateurs",
-        semester: "Niveaux 1 — Semestres 1 & 2",
+        semester: "Niveau 1",
         acs: [
-          { id: "AC5-1.1", label: "Appréhender les besoins du client et de l'utilisateur", mastered: true },
-          { id: "AC5-1.2", label: "Mettre en place les outils de gestion de projet", mastered: true },
-          { id: "AC5-1.3", label: "Identifier les acteurs et les différentes phases d'un cycle de développement", mastered: true },
+          {
+            id: "AC5-1.1",
+            label: "Appréhender les besoins du client et de l'utilisateur",
+            mastered: true,
+            justification: "Dans le cadre du projet S3, j'ai travaillé avec un enseignant jouant le rôle de client. J'ai participé à l'analyse du cahier des charges, identifié les besoins fonctionnels et formulé des questions pour lever les ambiguïtés avant le développement.",
+            projects: [
+              { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
+            ],
+          },
+          {
+            id: "AC5-1.2",
+            label: "Mettre en place les outils de gestion de projet",
+            mastered: true,
+            justification: "J'ai utilisé des outils de gestion de projet dans mes projets : backlog Scrum, tableaux Kanban, Git/GitHub pour le versioning et les revues de code, et des outils de suivi des tâches en équipe.",
+            projects: [
+              { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
+              { label: "Code Game Jam 2025", href: "/projects/code-game-jam-2025" },
+            ],
+          },
+          {
+            id: "AC5-1.3",
+            label: "Identifier les acteurs et les différentes phases d'un cycle de développement",
+            mastered: true,
+            justification: "J'ai mis en pratique les phases du cycle de développement logiciel (analyse, conception, développement, test, livraison) dans mes projets académiques, avec une équipe jouant différents rôles (développeur, testeur, chef de projet).",
+            projects: [
+              { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
+              { label: "Code Game Jam 2025", href: "/projects/code-game-jam-2025" },
+            ],
+          },
         ],
       },
       {
         id: "c5-n2",
         title: "Appliquer une démarche de suivi de projet en fonction des besoins métiers des clients et des utilisateurs",
-        semester: "Niveaux 1 — Semestres 1 & 2",
+        semester: "Niveau 2",
         acs: [
-          { id: "AC5-2.1", label: "Identifier les processus présents dans une organisation en vue d'améliorer les systèmes d'information", mastered: true },
-          { id: "AC5-2.2", label: "Formaliser les besoins du client et de l'utilisateur", mastered: true },
-          { id: "AC5-2.3", label: "Identifier les critères de faisabilité d'un projet informatique", mastered: true },
-          { id: "AC5-2.4", label: "Définir et mettre en œuvre une démarche de suivi de projet", mastered: false },
-        ],
-      },
-      {
-        id: "c5-n3",
-        title: "Participer à la conception et à la mise en œuvre d'un projet système d'information",
-        semester: "Niveau 2 — Semestres 3 & 4 (parcours C et D)",
-        acs: [
-          { id: "AC5-3.1", label: "Mesurer les impacts économiques, sociétaux et technologiques d'un projet informatique", mastered: false },
-          { id: "AC5-3.2", label: "Savoir intégrer un projet informatique dans le système d'information d'une organisation", mastered: false },
-          { id: "AC5-3.3", label: "Savoir adapter un système d'information", mastered: false },
+          {
+            id: "AC5-2.1",
+            label: "Identifier les processus présents dans une organisation en vue d'améliorer les systèmes d'information",
+            mastered: true,
+            justification: "Lors du projet Noodle (S4), j'ai analysé le code et les processus d'une application existante pour identifier ses dysfonctionnements. Cette analyse m'a permis de proposer et d'implémenter des améliorations structurées.",
+            projects: [
+              { label: "Projet Développement Web S4", href: "/projects/sae-web-s4" },
+            ],
+          },
+          {
+            id: "AC5-2.2",
+            label: "Formaliser les besoins du client et de l'utilisateur",
+            mastered: true,
+            justification: "J'ai formalisé les besoins clients via des user stories et un cahier des charges lors du projet S3. Cette formalisation a guidé le développement tout au long du projet et servi de référence lors des réunions d'avancement.",
+            projects: [
+              { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
+            ],
+          },
+          {
+            id: "AC5-2.3",
+            label: "Identifier les critères de faisabilité d'un projet informatique",
+            mastered: true,
+            justification: "Dans mes projets en équipe, j'ai participé à l'évaluation de la faisabilité technique et temporelle : estimation des charges, identification des risques et ajustement du périmètre selon les contraintes du projet.",
+            projects: [
+              { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
+              { label: "Projet Développement Web S4", href: "/projects/sae-web-s4" },
+            ],
+          },
+          {
+            id: "AC5-2.4",
+            label: "Définir et mettre en œuvre une démarche de suivi de projet",
+            mastered: false,
+          },
         ],
       },
     ],
@@ -194,23 +310,52 @@ const competences: Competence[] = [
 ];
 
 const ACItem = ({ ac, color }: { ac: AC; color: string }) => (
-  <li className="flex items-start gap-3 py-2 border-b border-border/30 last:border-0 group">
-    <span className="mt-0.5 shrink-0">
-      {ac.mastered ? (
-        <CheckCircle2 className={cn("h-4 w-4", color)} />
-      ) : (
-        <Circle className="h-4 w-4 text-muted-foreground/40" />
-      )}
-    </span>
-    <span
-      className={cn(
-        "text-sm leading-relaxed transition-colors",
-        ac.mastered ? "text-foreground" : "text-muted-foreground"
-      )}
-    >
-      <span className={cn("font-mono text-xs mr-2 opacity-60", color)}>{ac.id}</span>
-      {ac.label}
-    </span>
+  <li className="py-3 border-b border-border/30 last:border-0">
+    <div className="flex items-start gap-3">
+      <span className="mt-0.5 shrink-0">
+        {ac.mastered ? (
+          <CheckCircle2 className={cn("h-4 w-4", color)} />
+        ) : (
+          <Circle className="h-4 w-4 text-muted-foreground/40" />
+        )}
+      </span>
+      <div className="flex-1 min-w-0">
+        <span
+          className={cn(
+            "text-sm leading-relaxed transition-colors",
+            ac.mastered ? "text-foreground" : "text-muted-foreground"
+          )}
+        >
+          <span className={cn("font-mono text-xs mr-2 opacity-60", color)}>{ac.id}</span>
+          {ac.label}
+        </span>
+
+        {ac.mastered && ac.justification && (
+          <div className="mt-2 pl-1 border-l-2 border-border/40">
+            <p className="text-xs text-muted-foreground leading-relaxed italic">
+              {ac.justification}
+            </p>
+            {ac.projects && ac.projects.length > 0 && (
+              <div className="flex flex-wrap gap-2 mt-1.5">
+                {ac.projects.map((p) => (
+                  <a
+                    key={p.href}
+                    href={p.href}
+                    className={cn(
+                      "inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full transition-colors",
+                      "bg-border/30 hover:bg-border/60 text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    <ExternalLink className="h-3 w-3 shrink-0" />
+                    {p.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
   </li>
 );
 
@@ -227,7 +372,7 @@ const LevelCard = ({
   borderColor: string;
   isLast: boolean;
 }) => {
-  const [open, setOpen] = useState(!isLast);
+  const [open, setOpen] = useState(false);
   const masteredCount = level.acs.filter((a) => a.mastered).length;
   const total = level.acs.length;
   const pct = Math.round((masteredCount / total) * 100);
