@@ -251,6 +251,7 @@ const competences: Competence[] = [
             projects: [
               { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
               { label: "Code Game Jam 2025", href: "/projects/code-game-jam-2025" },
+              { label: "Code Game Jam 2026", href: "/projects/code-game-jam-2026"},
             ],
           },
           {
@@ -261,6 +262,7 @@ const competences: Competence[] = [
             projects: [
               { label: "Projet Développement Web S3", href: "/projects/sae-web-s3" },
               { label: "Code Game Jam 2025", href: "/projects/code-game-jam-2025" },
+              { label: "Code Game Jam 2026", href: "/projects/code-game-jam-2026"},
             ],
           },
         ],
