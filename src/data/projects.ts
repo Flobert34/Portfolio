@@ -246,4 +246,52 @@ export const projects: Project[] = [
         },
         gallery: ["/sae-s4-noodle/sondage-noodle.png", "/sae-s4-noodle/creation-sondage-noodle.png"],
     },
+    {
+        id: "stage-iem-2026",
+        title: "Stage — Application météo IEM",
+        shortDescription: "Développement d'une application web de visualisation en temps réel des données d'une station météo Davis, " +
+            "dans le cadre d'un stage de 11 semaines à l'Institut Européen des Membranes.",
+        fullDescription: "Ce stage consistait à concevoir et développer from scratch une application web complète pour afficher les données d'une station météo Davis en temps réel. " +
+            "L'application récupère les mesures via l'API de la station toutes les 15 secondes, les stocke en base de données MariaDB, et les affiche sous forme de graphiques interactifs. " +
+            "Le projet couvre l'ensemble du cycle : modélisation de la base de données, développement du back-end en PHP orienté objet avec une architecture MVC maison, " +
+            "création d'un worker PHP tournant en arrière-plan en continu, et développement du front-end en JavaScript vanilla avec Plotly.js. " +
+            "L'application intègre un dashboard live avec mise à jour automatique, des graphiques historiques filtrables par jour, semaine, mois, année ou période personnalisée, " +
+            "une rose des vents interactive, ainsi que des conversions automatiques des unités américaines de la station (°F, mph, inHg, clics) vers les unités métriques.",
+        context: "Stage de 11 semaines réalisé seul à l'Institut Européen des Membranes (IEM) de Montpellier, du 13 avril au 26 juin 2026. " +
+            "L'IEM est un laboratoire de recherche universitaire disposant d'une station météo Davis dont les données n'étaient pas exploitées de manière accessible. " +
+            "La mission consistait à rendre ces données consultables en temps réel via une interface web, déployée en interne et accessible depuis l'intranet du laboratoire. " +
+            "Le projet était encadré par le maître de stage, avec une large autonomie sur les choix techniques et architecturaux.",
+        learnings: [
+            "Conception et développement d'une architecture MVC PHP maison avec autoloader PSR-4",
+            "Mise en place d'un worker PHP en boucle infinie pour la collecte de données en temps réel",
+            "Modélisation d'une base de données multi-tables avec clés étrangères et index",
+            "Orchestration de services avec Docker Compose (app, worker, BDD, phpMyAdmin)",
+            "Intégration d'une API externe et conversion des données à la volée",
+            "Visualisation de données avec Plotly.js (graphiques, rose des vents, jauges)",
+            "Programmation réactive en JavaScript vanilla (Proxy, applyAndRegister, trigger)",
+        ],
+        tags: ["PHP", "MySQL", "Docker", "JavaScript", "Plotly.js", "API", "MVC"],
+        date: "Avril - Juin 2026",
+        duration: "11 semaines",
+        image: "/stage-iem/dashboard.png",
+        contributions: [
+            "Conception complète de l'architecture MVC et du schéma de base de données",
+            "Développement du worker PHP collectant les données toutes les 15 secondes",
+            "Développement des repositories et services (PDO, requêtes agrégées, conversions d'unités)",
+            "Développement du front-end live avec mise à jour automatique toutes les 15 secondes",
+            "Développement des graphiques historiques avec filtres par période et graduation",
+            "Mise en place de l'environnement Docker Compose complet",
+        ],
+        methods: [
+            "Analyse du besoin et modélisation du schéma de base de données avant tout développement",
+            "Architecture en couches : Controleur → Service → Repository → BDD",
+            "Développement itératif : dashboard live d'abord, puis graphiques historiques",
+            "Utilisation de Docker pour isoler l'environnement et garantir la reproductibilité",
+            "Versioning Git avec repository privé à la demande du maître de stage",
+        ],
+        gallery: [
+            "/stage-iem/formulaire.png",
+            "/stage-iem/graphique.png",
+        ],
+    },
 ];

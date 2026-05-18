@@ -49,6 +49,7 @@ const categories = [
       { name: "Notion", icon: "https://cdn.simpleicons.org/notion/ffffff" },
       { name: "Trello", icon: "https://cdn.simpleicons.org/trello/0052CC" },
       { name: "Excel / Sheets", icon: "https://cdn.simpleicons.org/googlesheets/34A853" },
+      { name: "Docker", icon: "https://cdn.simpleicons.org/docker" },
     ]
   },
   {
